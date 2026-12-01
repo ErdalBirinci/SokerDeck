@@ -770,7 +770,7 @@ section[id],main[id]{scroll-margin-top:96px}
   .hero-actions{width:100%}
   .hero-actions .btn{flex:1 1 auto}
   .stage{padding:12px 0 70px 34px}
-  .stage-glow{inset:12% 0 6% -6%}
+  .stage-glow{inset:12% 0 6% 0}
   .badge{right:0;bottom:16px;padding:9px 12px}
   .badge b{font-size:18px}
   .badge span{font-size:9px}
