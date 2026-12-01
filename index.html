@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070c16">
+<title>SokerDeck — A Glucose Roguelike</title>
+<meta name="description" content="A roguelike deckbuilder about riding the glucose waves of one long day.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SokerDeck">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ══════════════ TITLE ══════════════ -->
+<section id="screen-title" class="screen is-active">
+  <div class="title-wrap">
+    <div class="logo">
+      <span class="logo-drop"><img src="assets/hero.jpg" alt="Insulin vial on a black glass surface" onerror="this.parentNode.classList.add('no-art');this.parentNode.removeChild(this);"></span>
+      <h1>SOKER<span>DECK</span></h1>
+      <div class="logo-sub">A roguelike deckbuilder about riding the glucose waves of one long day.</div>
+    </div>
+
+    <div class="menu">
+      <button id="btn-new" class="btn btn-primary">Start a New Day</button>
+      <button id="btn-continue" class="btn btn-ghost is-hidden">Continue Day</button>
+      <button id="btn-help" class="btn btn-ghost">How to Play</button>
+    </div>
+
+    <div class="meta-strip" id="meta-strip"></div>
+    <p class="disclaimer">A fictional game about diabetes management. Not medical advice.</p>
+  </div>
+</section>
+
+<!-- ══════════════ GAME ══════════════ -->
+<section id="screen-game" class="screen">
+  <header class="topbar">
+    <div class="tb-left">
+      <span class="clock" id="hud-time">06:40</span>
+      <span class="tb-sep"></span>
+      <span class="tb-node" id="hud-node">Wave 1 / 7</span>
+    </div>
+    <div class="tb-mid">
+      <div class="wave-pips" id="hud-pips"></div>
+    </div>
+    <div class="tb-right">
+      <button class="icon-btn" id="btn-deck" title="View deck">🂠<span id="hud-deckcount">10</span></button>
+      <button class="icon-btn" id="btn-talents" title="Passive talents">✨<span id="hud-talentcount">0</span></button>
+      <button class="icon-btn" id="btn-help2" title="How to play">?</button>
+    </div>
+  </header>
+
+  <main class="battlefield">
+    <div class="player-col">
+      <div class="player-card" id="player-card"></div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="enemy-col" id="enemy-col"></div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="pile" id="pile-draw" title="Draw pile">
+      <span class="pile-count" id="draw-count">0</span>
+      <span class="pile-label">Draw</span>
+    </div>
+    <div class="hand-wrap"><div class="hand" id="hand"></div></div>
+    <div class="turn-col">
+      <div class="insulin-row">
+        <span class="insulin-label">INSULIN</span>
+        <div class="insulin" id="insulin"></div>
+      </div>
+      <button class="btn btn-end" id="btn-end">End Turn <kbd>E</kbd></button>
+    </div>
+    <div class="pile" id="pile-discard" title="Discard pile">
+      <span class="pile-count" id="discard-count">0</span>
+      <span class="pile-label">Discard</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ══════════════ LAYERS ══════════════ -->
+<div id="modal-root"></div>
+<div id="fx-layer" aria-hidden="true"></div>
+<div id="toast-root" aria-hidden="true"></div>
+<div id="turn-banner" aria-hidden="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

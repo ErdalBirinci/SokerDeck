@@ -1,0 +1,12 @@
+# Deployment output (generated copy of the source) and local test artifacts
+dist/
+shots/
+.freebuff/
+
+# Cloudflare Sites deploy config — this repo is hosted on GitHub Pages
+worker.js
+site.manifest.json
+
+# OS noise
+.DS_Store
+Thumbs.db
