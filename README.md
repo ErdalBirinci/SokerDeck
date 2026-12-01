@@ -2,7 +2,9 @@
 
 **A roguelike deckbuilder about riding the glucose waves of one long day.**
 
-[**▶ Play in your browser**](https://erdalbirinci.github.io/SokerDeck/) — no install, no build step, works offline once loaded.
+[**▶ Play in your browser**](https://erdalbirinci.github.io/SokerDeck/game.html) — no install, no build step, works offline once loaded.
+
+[**Take the tour**](https://erdalbirinci.github.io/SokerDeck/) — the project landing page: the day, the cards, the enemies and the screens.
 
 ![SokerDeck title screen](screenshots/title.jpg)
 
@@ -131,16 +133,18 @@ There is no build step and no dependencies. Any static file server works:
 
 ```bash
 python -m http.server 8000
-# then open http://localhost:8000
+# landing page: http://localhost:8000
+# game:         http://localhost:8000/game.html
 ```
 
-Opening `index.html` directly from disk also works, but the service worker and the install prompt need `http://localhost` or HTTPS.
+Opening `game.html` directly from disk also works, but the service worker and the install prompt need `http://localhost` or HTTPS.
 
 ---
 
 ## Tech notes
 
-- `index.html` + `styles.css` + `game.js` — one page, one script, no framework.
+- `game.html` + `styles.css` + `game.js` — one page, one script, no framework.
+- `index.html` + `landing.css` — a static project page with one small inline script for the header state and scroll reveals.
 - 32 photographic card and enemy illustrations in `assets/`, plus a 10-card starter deck and emoji fallbacks if an image fails.
 - PWA manifest (`manifest.webmanifest`) and generated icons in `icons/`.
 - Service worker (`sw.js`) strategy:
@@ -155,14 +159,16 @@ Opening `index.html` directly from disk also works, but the service worker and t
 ## Project structure
 
 ```
-index.html              single-page shell
-styles.css              all styling
+index.html              project landing page
+landing.css             landing page styling
+game.html               single-page game shell
+styles.css              game styling
 game.js                 game logic, cards, enemies, UI, service worker registration
-manifest.webmanifest    PWA manifest
+manifest.webmanifest    PWA manifest (launches game.html)
 sw.js                   offline / update strategy
 assets/                 photographic art (cards, enemies, hero, player)
 icons/                  PWA icons
-screenshots/            images used in this README
+screenshots/            images used in this README and the landing page
 ```
 
 ---

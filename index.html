@@ -3,94 +3,712 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070c16">
-<title>SokerDeck — A Glucose Roguelike</title>
-<meta name="description" content="A roguelike deckbuilder about riding the glucose waves of one long day.">
+<meta name="theme-color" content="#f7f3ec">
+<title>SokerDeck — a glucose roguelike deckbuilder</title>
+<meta name="description" content="SokerDeck is a complete ten-minute roguelike deckbuilder about riding the glucose waves of one long day. 24 cards, 6 telegraphed enemies, 9 talents. Play free in your browser, offline.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SokerDeck">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
 
-<div id="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ══════════════ TITLE ══════════════ -->
-<section id="screen-title" class="screen is-active">
-  <div class="title-wrap">
-    <div class="logo">
-      <span class="logo-drop"><img src="assets/hero.jpg" alt="Insulin vial on a black glass surface" onerror="this.parentNode.classList.add('no-art');this.parentNode.removeChild(this);"></span>
-      <h1>SOKER<span>DECK</span></h1>
-      <div class="logo-sub">A roguelike deckbuilder about riding the glucose waves of one long day.</div>
-    </div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="SokerDeck, back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.9c3.5 4 5.75 7.2 5.75 10.2a5.75 5.75 0 0 1-11.5 0c0-3 2.25-6.2 5.75-10.2Z" fill="currentColor"/>
+          <path d="M9.4 12.3c.35 1.5 1.45 2.45 3 2.7" stroke="#fff" stroke-width="1.15" stroke-linecap="round" opacity=".6"/>
+        </svg>
+      </span>
+      <span class="brand-name">Soker<b>Deck</b></span>
+    </a>
 
-    <div class="menu">
-      <button id="btn-new" class="btn btn-primary">Start a New Day</button>
-      <button id="btn-continue" class="btn btn-ghost is-hidden">Continue Day</button>
-      <button id="btn-help" class="btn btn-ghost">How to Play</button>
-    </div>
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#game">The game</a>
+      <a href="#day">The day</a>
+      <a href="#cards">Cards</a>
+      <a href="#enemies">Enemies</a>
+      <a href="#screens">Screens</a>
+      <a href="#install">Install</a>
+    </nav>
 
-    <div class="meta-strip" id="meta-strip"></div>
-    <p class="disclaimer">A fictional game about diabetes management. Not medical advice.</p>
+    <a class="btn btn-primary btn-sm" href="game.html">
+      Play
+      <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </div>
-</section>
+</header>
 
-<!-- ══════════════ GAME ══════════════ -->
-<section id="screen-game" class="screen">
-  <header class="topbar">
-    <div class="tb-left">
-      <span class="clock" id="hud-time">06:40</span>
-      <span class="tb-sep"></span>
-      <span class="tb-node" id="hud-node">Wave 1 / 7</span>
-    </div>
-    <div class="tb-mid">
-      <div class="wave-pips" id="hud-pips"></div>
-    </div>
-    <div class="tb-right">
-      <button class="icon-btn" id="btn-deck" title="View deck">🂠<span id="hud-deckcount">10</span></button>
-      <button class="icon-btn" id="btn-talents" title="Passive talents">✨<span id="hud-talentcount">0</span></button>
-      <button class="icon-btn" id="btn-help2" title="How to play">?</button>
-    </div>
-  </header>
+<main id="main">
 
-  <main class="battlefield">
-    <div class="player-col">
-      <div class="player-card" id="player-card"></div>
-      <div class="log" id="log"></div>
-    </div>
-    <div class="enemy-col" id="enemy-col"></div>
-  </main>
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="top">
+    <svg class="hero-wave" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a3142b" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#a3142b" stop-opacity=".45"/>
+          <stop offset=".7" stop-color="#a3142b" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#a3142b" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 292 C 88 292 122 186 208 202 C 296 218 318 342 408 330 C 500 318 520 138 620 150 C 720 162 742 296 842 290 C 930 284 952 112 1042 134 C 1132 156 1150 276 1240 262 C 1322 250 1372 196 1440 210"
+            fill="none" stroke="url(#waveGrad)" stroke-width="1.6"/>
+      <circle cx="620" cy="150" r="3.2" fill="#a3142b" opacity=".5"/>
+      <circle cx="1042" cy="134" r="3.2" fill="#a3142b" opacity=".4"/>
+      <circle cx="208" cy="202" r="2.4" fill="#96743a" opacity=".5"/>
+    </svg>
 
-  <footer class="bottombar">
-    <div class="pile" id="pile-draw" title="Draw pile">
-      <span class="pile-count" id="draw-count">0</span>
-      <span class="pile-label">Draw</span>
-    </div>
-    <div class="hand-wrap"><div class="hand" id="hand"></div></div>
-    <div class="turn-col">
-      <div class="insulin-row">
-        <span class="insulin-label">INSULIN</span>
-        <div class="insulin" id="insulin"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A glucose roguelike deckbuilder</p>
+          <h1>Ride the <em>glucose waves</em> of one long day.</h1>
+          <p class="lede">
+            A complete, ten-minute roguelike deckbuilder that fits in one browser tab.
+            Start at 06:40 with a ten-card deck and three units of insulin; end at 23:30
+            with a birthday cake buffet between you and tomorrow.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="game.html">
+              Play in your browser
+              <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#day">See how a day plays</a>
+          </div>
+          <p class="hero-note">No install · No build step · Works offline once loaded</p>
+        </div>
+
+        <div class="stage">
+          <span class="stage-glow" aria-hidden="true"></span>
+          <figure class="shot shot--wide">
+            <img src="screenshots/battle-desktop.jpg" width="1280" height="720" alt="A SokerDeck battle on desktop: the player's stability bar, a telegraphed enemy attack and a hand of five cards above the End Turn button.">
+          </figure>
+          <figure class="shot shot--tall">
+            <img src="screenshots/battle-mobile.jpg" width="390" height="700" alt="The same battle on a phone, with the battlefield stacked and the hand tucked above the insulin row.">
+          </figure>
+          <div class="badge">
+            <b>≈ 10 min</b>
+            <span>one full run</span>
+          </div>
+        </div>
       </div>
-      <button class="btn btn-end" id="btn-end">End Turn <kbd>E</kbd></button>
-    </div>
-    <div class="pile" id="pile-discard" title="Discard pile">
-      <span class="pile-count" id="discard-count">0</span>
-      <span class="pile-label">Discard</span>
-    </div>
-  </footer>
-</section>
 
-<!-- ══════════════ LAYERS ══════════════ -->
-<div id="modal-root"></div>
-<div id="fx-layer" aria-hidden="true"></div>
-<div id="toast-root" aria-hidden="true"></div>
-<div id="turn-banner" aria-hidden="true"></div>
+      <ul class="facts">
+        <li><b>7</b><span>stops in a single day</span></li>
+        <li><b>24</b><span>cards to build with</span></li>
+        <li><b>6</b><span>enemies, all telegraphed</span></li>
+        <li><b>9</b><span>passive talents</span></li>
+      </ul>
+    </div>
+  </section>
 
-<script src="game.js"></script>
+  <!-- ══════════════ THE GAME ══════════════ -->
+  <section class="section" id="game">
+    <div class="wrap">
+      <div class="split">
+        <div class="pitch-copy" data-reveal>
+          <p class="eyebrow">The game</p>
+          <h2>A small game about a very long day.</h2>
+          <p>
+            You are one person with diabetes getting through an ordinary Tuesday. A morning jog.
+            A donut in the office kitchen. A meeting that runs long. A late pizza, then a birthday
+            cake buffet at half past eleven. Every stop is a turn-based card fight against
+            carbohydrates, cortisol and your own insulin.
+          </p>
+          <p>
+            It is a full roguelike in miniature: one deck, one run, a new hand every turn and no
+            second chances after Stability hits zero. Runs last about ten minutes, progress saves
+            on your device, and the whole thing is a handful of files with no build step.
+          </p>
+          <p class="pull">
+            Getting through a day is a deck-building problem. Too little insulin and you drift
+            high; too much and the floor drops out.
+          </p>
+        </div>
+
+        <figure class="figure" data-reveal>
+          <img src="screenshots/reward.jpg" width="1280" height="720" loading="lazy" alt="The wave-cleared screen offering three new cards to add to the deck.">
+          <figcaption><span>Wave cleared</span><span>Pick 1 of 3</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="rules" data-reveal>
+        <div class="rule">
+          <span class="rule-n">01</span>
+          <h3>Insulin is energy</h3>
+          <p>Refill to three at the start of every turn. Every card costs insulin, and nothing carries over — so the last point matters more than the first.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-n">02</span>
+          <h3>Buffer is your block</h3>
+          <p>Buffer soaks incoming damage and resets each turn. Timing a shield is the difference between a bad turn and a lost run.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-n">03</span>
+          <h3>Read the telegraph</h3>
+          <p>The enemy shows its next move above its head. Play the number it is about to deal, not the last hit it landed.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-n">04</span>
+          <h3>Hypo risk punishes greed</h3>
+          <p>Stack three and you take 6 damage. Glucose Tablets, Fruit Juice Shield and Hypo Guard are how you buy the big turns back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ THE DAY ══════════════ -->
+  <section class="section day" id="day">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">The day</p>
+        <h2>Seven stops, one deck.</h2>
+        <p class="sec-sub">
+          The run is a straight line from dawn to midnight. Clear a wave, take a card, and keep
+          your Stability above zero until morning.
+        </p>
+      </div>
+
+      <ol class="timeline" data-reveal>
+        <li class="stop">
+          <time>06:40</time>
+          <h3>Daybreak Jog</h3>
+          <p>Morning wave · 16 HP</p>
+          <span class="tag">Combat</span>
+        </li>
+        <li class="stop">
+          <time>10:15</time>
+          <h3>10 AM Donut</h3>
+          <p>Office wave · 22 HP</p>
+          <span class="tag">Combat</span>
+        </li>
+        <li class="stop">
+          <time>13:00</time>
+          <h3>Stressful Meeting</h3>
+          <p>Cortisol wave · 28 HP</p>
+          <span class="tag">Combat</span>
+        </li>
+        <li class="stop stop--rest">
+          <time>15:30</time>
+          <h3>Afternoon Break</h3>
+          <p>Heal, upgrade or remove a card</p>
+          <span class="tag">Rest</span>
+        </li>
+        <li class="stop">
+          <time>18:20</time>
+          <h3>Caramel Latte</h3>
+          <p>Afternoon wave · 32 HP</p>
+          <span class="tag">Combat</span>
+        </li>
+        <li class="stop">
+          <time>21:45</time>
+          <h3>Late-Night Fatty Pizza</h3>
+          <p>Night wave · 42 HP</p>
+          <span class="tag">Combat</span>
+        </li>
+        <li class="stop stop--boss">
+          <time>23:30</time>
+          <h3>Birthday Cake Buffet</h3>
+          <p>Final wave · 116 HP</p>
+          <span class="tag">Boss</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════════ CARDS ══════════════ -->
+  <section class="section cards-section" id="cards">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">The deck</p>
+        <h2>Twenty-four cards, four rarities.</h2>
+        <p class="sec-sub">
+          You start with ten. Every cleared wave offers one of three new cards, and skipping heals
+          you instead. At 15:30 the rest stop lets you upgrade a card or take one out of the deck
+          for good.
+        </p>
+      </div>
+
+      <div class="feature-cards" data-reveal>
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/rapidBolus.jpg" loading="lazy" alt="A syringe of rapid-acting insulin on a dark surface.">
+            <span class="card-cost">1</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Starter · Attack</p>
+            <h3>Rapid-Acting Bolus</h3>
+            <p>Deal 6 damage. The reliable workhorse of the starter deck.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/wait15.jpg" loading="lazy" alt="A sand timer glowing on a dark background.">
+            <span class="card-cost">1</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Starter · Skill</p>
+            <h3>15-Minute Wait</h3>
+            <p>Gain 6 Buffer. Your next Attack this turn deals +5 damage.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/juiceShield.jpg" loading="lazy" alt="A glass of orange juice catching warm light.">
+            <span class="card-cost">1</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Starter · Skill</p>
+            <h3>Fruit Juice Shield</h3>
+            <p>Gain 9 Buffer. Clear all Hypo Risk — a shield and a rescue in one card.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/stackedBolus.jpg" loading="lazy" alt="Two insulin pens stacked on a dark table.">
+            <span class="card-cost">2</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Uncommon · Attack</p>
+            <h3>Stacked Bolus</h3>
+            <p>Deal 15 damage. Gain 1 Hypo Risk — the greed card the whole run warns you about.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/hypoGuard.jpg" loading="lazy" alt="Glucose tablets in a small protective case.">
+            <span class="card-cost">1</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Uncommon · Skill</p>
+            <h3>Hypo Guard</h3>
+            <p>Prevent the next 2 Hypo Risk. The quiet card that makes the loud cards safe.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <img src="assets/cards/fastingFocus.jpg" loading="lazy" alt="A glucose reading on a meter in low light.">
+            <span class="card-cost">2</span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Rare · Attack</p>
+            <h3>Fasting Focus</h3>
+            <p>Deal 5 damage plus 3 per Insulin Sensitivity. Scales into a finisher.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="rarities" data-reveal>
+        <div class="rarity">
+          <h3>Starter <span>4</span></h3>
+          <ul class="pills">
+            <li class="pill">Rapid-Acting Bolus</li>
+            <li class="pill">15-Minute Wait</li>
+            <li class="pill">Fruit Juice Shield</li>
+            <li class="pill">Basal Temp Reduction</li>
+          </ul>
+        </div>
+        <div class="rarity">
+          <h3>Common <span>7</span></h3>
+          <ul class="pills">
+            <li class="pill">Correction Dose</li>
+            <li class="pill">Sugar-Free Swap</li>
+            <li class="pill">Dessert Refusal</li>
+            <li class="pill">Pre-Bolus</li>
+            <li class="pill">Walk It Off</li>
+            <li class="pill">Water Flush</li>
+            <li class="pill">Glucose Tablets</li>
+          </ul>
+        </div>
+        <div class="rarity">
+          <h3>Uncommon <span>8</span></h3>
+          <ul class="pills">
+            <li class="pill">Stacked Bolus</li>
+            <li class="pill">Insulin Pump Burst</li>
+            <li class="pill">Slow-Release Insulin</li>
+            <li class="pill">Hypo Guard</li>
+            <li class="pill">Cinnamon Trick</li>
+            <li class="pill">Stress Relief</li>
+            <li class="pill">Sleep In</li>
+            <li class="pill">Double Check</li>
+          </ul>
+        </div>
+        <div class="rarity">
+          <h3>Rare <span>5</span></h3>
+          <ul class="pills">
+            <li class="pill">Fasting Focus</li>
+            <li class="pill">Evening Walk</li>
+            <li class="pill">Ketone Flush</li>
+            <li class="pill">Continuous Monitor</li>
+            <li class="pill">Basal Bolus</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="combos" data-reveal>
+        <div class="combo">
+          <b>15-Minute Wait → Rapid-Acting Bolus</b>
+          <p>Bank +5 damage on the wait, then spend it on a single bolus.</p>
+        </div>
+        <div class="combo">
+          <b>Cinnamon Trick → Fasting Focus</b>
+          <p>Two sensitivity stacks turn a 5-damage hit into a 17-damage finisher.</p>
+        </div>
+        <div class="combo">
+          <b>Fruit Juice Shield → Stacked Bolus</b>
+          <p>Clear the Hypo Risk first, then swing for 15 without paying for it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ ENEMIES ══════════════ -->
+  <section class="section enemies" id="enemies">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">The opponents</p>
+        <h2>Six enemies. Six patterns.</h2>
+        <p class="sec-sub">
+          Every fight is a fixed rotation of attacks, blocks and buffs, announced above the
+          enemy's head before it lands. The only randomness in a run is the hand you draw.
+        </p>
+      </div>
+
+      <div class="enemy-list" data-reveal>
+        <div class="enemy">
+          <img src="assets/enemies/jog.jpg" loading="lazy" alt="A runner on a wet city street at dawn.">
+          <div class="enemy-name">
+            <h3>Daybreak Jog</h3>
+            <p>Morning wave</p>
+          </div>
+          <div class="enemy-move"><b>Side Stitch</b>5 damage, then a 4×2 hill sprint</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:14%"></i></span><b>16 HP</b></div>
+        </div>
+
+        <div class="enemy">
+          <img src="assets/enemies/donut.jpg" loading="lazy" alt="A glazed donut on a dark desk.">
+          <div class="enemy-name">
+            <h3>10 AM Donut</h3>
+            <p>Office wave</p>
+          </div>
+          <div class="enemy-move"><b>Sugar Glaze</b>8 damage into a 6-point frosting block</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:19%"></i></span><b>22 HP</b></div>
+        </div>
+
+        <div class="enemy">
+          <img src="assets/enemies/meeting.jpg" loading="lazy" alt="A tense meeting room lit by a single screen.">
+          <div class="enemy-name">
+            <h3>Stressful Meeting</h3>
+            <p>Cortisol wave</p>
+          </div>
+          <div class="enemy-move"><b>Deadline</b>Builds 3 strength, then hits for 13</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:24%"></i></span><b>28 HP</b></div>
+        </div>
+
+        <div class="enemy">
+          <img src="assets/enemies/latte.jpg" loading="lazy" alt="A caramel latte with foam in a glass.">
+          <div class="enemy-name">
+            <h3>Caramel Latte</h3>
+            <p>Afternoon wave</p>
+          </div>
+          <div class="enemy-move"><b>Double Shot</b>15 damage after a milk-froth block</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:28%"></i></span><b>32 HP</b></div>
+        </div>
+
+        <div class="enemy">
+          <img src="assets/enemies/pizza.jpg" loading="lazy" alt="A late-night pizza box open on a table.">
+          <div class="enemy-name">
+            <h3>Late-Night Fatty Pizza</h3>
+            <p>Night wave</p>
+          </div>
+          <div class="enemy-move"><b>Grease Bomb</b>11 damage, plus a slow-digestion buff</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:36%"></i></span><b>42 HP</b></div>
+        </div>
+
+        <div class="enemy enemy--boss">
+          <img src="assets/enemies/cake.jpg" loading="lazy" alt="A tall birthday cake with lit candles.">
+          <div class="enemy-name">
+            <h3>Birthday Cake Buffet</h3>
+            <p>Final wave</p>
+          </div>
+          <div class="enemy-move"><b>The Last Slice</b>23 damage on the fourth beat</div>
+          <div class="enemy-hp"><span class="bar"><i style="width:100%"></i></span><b>116 HP</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SCREENS ══════════════ -->
+  <section class="section" id="screens">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Screens</p>
+        <h2>See it in play.</h2>
+        <p class="sec-sub">
+          Dark, quiet and built to fit a single screen — from a 390 px phone to a desktop
+          battlefield. Every screenshot below is the game itself.
+        </p>
+      </div>
+
+      <div class="gallery" data-reveal>
+        <figure>
+          <img src="screenshots/title.jpg" width="1280" height="720" loading="lazy" alt="SokerDeck title screen with the logo, Start a New Day button and run statistics.">
+          <figcaption>Title screen <span>Start a day</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/battle-mobile.jpg" width="390" height="700" loading="lazy" alt="Battle screen on a narrow phone viewport with the enemy card above a compact hand.">
+          <figcaption>Battle <span>390 px</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/battle-desktop.jpg" width="1280" height="720" loading="lazy" alt="Desktop battle screen with the player panel on the left and the enemy on the right.">
+          <figcaption>Battle <span>Desktop</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/reward.jpg" width="1280" height="720" loading="lazy" alt="Three card choices after clearing a wave, with a skip option.">
+          <figcaption>Wave cleared <span>Pick a card</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/deck.jpg" width="880" height="306" loading="lazy" alt="The deck viewer listing the ten starter cards with their counts.">
+          <figcaption>Deck viewer <span>10 cards</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/talents.jpg" width="880" height="712" loading="lazy" alt="The passive talents panel showing unlocked talents and their effects.">
+          <figcaption>Talents <span>9 to collect</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/first-battle-tips.jpg" width="1280" height="800" loading="lazy" alt="A tutorial tip spotlighting the insulin row during the first battle.">
+          <figcaption>First battle <span>Guided</span></figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/offline-mobile.jpg" width="390" height="740" loading="lazy" alt="SokerDeck running offline on a phone home screen.">
+          <figcaption>Offline <span>PWA</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TALENTS ══════════════ -->
+  <section class="section" id="talents">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Progression</p>
+        <h2>Nine talents, three chances.</h2>
+        <p class="sec-sub">
+          After waves 2, 4 and 6 you unlock a passive talent. Each one quietly changes how the
+          rest of the day plays.
+        </p>
+      </div>
+
+      <div class="talent-grid" data-reveal>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">🎯</span>
+          <div><h3>Insulin Sensitivity +1</h3><p>Start every combat with 1 Insulin Sensitivity.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">💉</span>
+          <div><h3>Larger Bolus Supply</h3><p>+1 insulin at the start of every turn.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">❤️</span>
+          <div><h3>Thicker Baseline</h3><p>+12 max Stability, and heal 12 now.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">📈</span>
+          <div><h3>Continuous Monitor</h3><p>Draw 1 extra card each turn.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">🍬</span>
+          <div><h3>Hypo Tolerance</h3><p>Hypo Risk only triggers at 4 stacks.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">🛡️</span>
+          <div><h3>Dessert Resistance</h3><p>Start every combat with 6 Buffer.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">🌿</span>
+          <div><h3>Fast Metabolism</h3><p>Heal 4 Stability after every wave.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">💥</span>
+          <div><h3>Bolus Mastery</h3><p>Attack cards deal +2 damage.</p></div>
+        </div>
+        <div class="talent">
+          <span class="talent-ico" aria-hidden="true">😴</span>
+          <div><h3>Deep Sleep</h3><p>Heal 2 Stability at the end of each turn.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ INSTALL ══════════════ -->
+  <section class="section install" id="install">
+    <div class="wrap">
+      <div class="install-grid">
+        <div data-reveal>
+          <p class="eyebrow">Install</p>
+          <h2>Add it once.<br>Play it anywhere.</h2>
+          <p class="sec-sub" style="margin-top:18px">
+            SokerDeck is a Progressive Web App. Add it to your home screen and the whole game —
+            cards, art, code — is cached on the device. After the first load it runs with no
+            connection at all.
+          </p>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-n">01</span>
+              <div>
+                <h3>iPhone &amp; iPad</h3>
+                <p>Open it in Safari, tap Share, then <code>Add to Home Screen</code>.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-n">02</span>
+              <div>
+                <h3>Android</h3>
+                <p>In Chrome, open the menu and choose <code>Install app</code> — or accept the install prompt.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-n">03</span>
+              <div>
+                <h3>Desktop</h3>
+                <p>Chrome or Edge shows an install icon in the address bar. It opens standalone, like any other app.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div data-reveal>
+          <figure class="phone-frame">
+            <img src="screenshots/offline-mobile.jpg" width="390" height="740" loading="lazy" alt="SokerDeck installed on a phone and running with no connection.">
+          </figure>
+          <p class="phone-cap">No connection · Same game</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ UNDER THE HOOD ══════════════ -->
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Under the hood</p>
+        <h2>A handful of files and nothing else.</h2>
+        <p class="sec-sub">
+          No framework, no bundler, no analytics, no accounts. The game is plain HTML, CSS and
+          JavaScript that any static server can host — including the one built into GitHub Pages.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <ul class="tech-list" data-reveal>
+          <li><span><b>Vanilla JavaScript.</b> One script holds the rules, the 24 cards, the enemies and the UI.</span></li>
+          <li><span><b>No network calls.</b> Nothing is uploaded; progress lives in <code class="mono">localStorage</code> on your device.</span></li>
+          <li><span><b>Offline-first.</b> The service worker keeps pages and code fresh and serves images from cache.</span></li>
+          <li><span><b>Thirty-two illustrations.</b> Photographic card and enemy art, with emoji fallbacks if an image fails.</span></li>
+          <li><span><b>One layout, every screen.</b> The battlefield reflows for phones without a second codebase.</span></li>
+          <li><span><b>Resume a run.</b> Continue Day picks up at the last wave you reached, on the same device.</span></li>
+        </ul>
+
+        <div class="tree" data-reveal>
+          <div class="tree-head"><span>sokerdeck /</span><i aria-hidden="true"></i></div>
+          <ul>
+            <li><em>index.html</em><span>this page</span></li>
+            <li><em>game.html</em><span>game shell</span></li>
+            <li>styles.css<span>interface</span></li>
+            <li>game.js<span>rules · cards · UI</span></li>
+            <li>sw.js<span>offline strategy</span></li>
+            <li>manifest.webmanifest<span>install metadata</span></li>
+            <li>assets/<span>32 illustrations</span></li>
+            <li>screenshots/<span>these captures</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CTA ══════════════ -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-panel" data-reveal>
+        <div class="cta-inner">
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Tomorrow begins at <em>06:40</em>.</h2>
+          <p>
+            Ten minutes, seven stops and one deck. No sign-up, nothing to set up — just a browser
+            tab and a day to get through.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-on-dark" href="game.html">
+              Play in your browser
+              <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-outline-light" href="https://github.com/ErdalBirinci/SokerDeck">View source on GitHub</a>
+          </div>
+          <p class="cta-meta"><span>One run ≈ 10 minutes</span><span>Saves locally</span><span>Plays offline</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <span class="brand-name">Soker<b>Deck</b></span>
+        <p>A roguelike deckbuilder about riding the glucose waves of one long day.</p>
+      </div>
+      <div class="foot-links">
+        <a href="game.html">Play</a>
+        <a href="https://github.com/ErdalBirinci/SokerDeck">Source</a>
+        <a href="https://github.com/ErdalBirinci/SokerDeck#readme">README</a>
+        <a href="#screens">Screenshots</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>A fictional game about diabetes management. Not medical advice.</span>
+      <span>No accounts · No analytics</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var head = document.querySelector('.site-head');
+  function onScroll() {
+    if (head) head.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  var targets = document.querySelectorAll('[data-reveal]');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  targets.forEach(function (el) {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+})();
+</script>
 </body>
 </html>

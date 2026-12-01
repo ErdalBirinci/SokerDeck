@@ -2,7 +2,7 @@
   "name": "SokerDeck — A Glucose Roguelike",
   "short_name": "SokerDeck",
   "description": "A roguelike deckbuilder about riding the glucose waves of one long day.",
-  "start_url": "./",
+  "start_url": "./game.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

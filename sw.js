@@ -2,13 +2,16 @@
    Rules: pages and code are network-first (a new deploy is picked up on the next
    load), images are stale-while-revalidate, cache is the offline fallback.
    The cache name is a fixed bucket, not a build number, so deploys need no edit. */
-const CACHE = 'sokerideck-v3';
-const SHELL = './';
+const CACHE = 'sokerideck-v4';
+const SHELL = './game.html';
 
 /* No index.html here: hosts commonly redirect it to '/', and a redirected
-   response cannot be stored by the Cache API. The shell is '/' itself. */
+   response cannot be stored by the Cache API. The landing page is cached as
+   '/' and the game shell as './game.html', each under its own key. */
 const ASSETS = [
   './',
+  './game.html',
+  './landing.css',
   './styles.css',
   './game.js',
   './manifest.webmanifest',
@@ -88,7 +91,7 @@ function timeout(ms) {
 
 /* Pages and code: the network wins, the cache keeps the game playable offline.
    A slow connection falls back to the cached copy after a moment. */
-async function networkFirst(event, request, cacheKey) {
+async function networkFirst(event, request, cacheKey, fallbackKey) {
   const cache = await caches.open(CACHE);
   const cached = await cache.match(cacheKey, { ignoreSearch: true });
   const fresh = revalidate(cache, request, cacheKey);
@@ -98,7 +101,8 @@ async function networkFirst(event, request, cacheKey) {
     try {
       return await fresh;
     } catch (e) {
-      return new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
+      const fallback = fallbackKey ? await cache.match(fallbackKey, { ignoreSearch: true }) : null;
+      return fallback || new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
     }
   }
 
@@ -132,7 +136,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(event, request, SHELL));
+    /* Each page keeps its own cached copy: the landing page at '/' and the
+       game at '/game.html', so an offline reload never swaps one for the other. */
+    event.respondWith(networkFirst(event, request, request, SHELL));
     return;
   }
 
